@@ -1,0 +1,107 @@
+.profile-container {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding: 3rem;
+  background: var(--glass-bg);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(10px);
+  position: relative; /* Ensures z-index layering works */
+  z-index: 1; /* Background layer behind the photo */
+}
+
+.profile-photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--accent-color);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 10; /* Ensures the photo is in front of the background */
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-photo::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border: 2px solid var(--accent-color);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+}
+
+.profile-photo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+}
+
+
+.profile-info h1 {
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+.profile-info h2 {
+  font-size: 1.8rem;
+  color: var(--accent-color);
+  text-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+/* Typewriter Animation */
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+  animation: typing 5s steps(25, end);
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .profile-info h1 {
+    font-size: 2.5rem;
+  }
+  
+  .profile-info h2 {
+    font-size: 1.5rem;
+  }
+}
